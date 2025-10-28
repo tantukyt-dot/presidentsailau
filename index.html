@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Президент сайлауы 2025</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom right, #e6f3ff, #ffffff);
+      color: #003366;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    header {
+      background-color: #007bff;
+      color: white;
+      padding: 1rem 0;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    main {
+      padding: 2rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .candidate {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 400px;
+      padding: 1.5rem;
+    }
+
+    .candidate h2 {
+      margin: 0 0 1rem;
+      color: #004a99;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 0.7rem 1.5rem;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #005fcc;
+    }
+
+    #thankyou {
+      display: none;
+      background-color: #e0f7e0;
+      color: #006600;
+      padding: 1rem;
+      border-radius: 6px;
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+
+    .results {
+      width: 90%;
+      max-width: 500px;
+      background: #f8f8f8;
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: left;
+    }
+
+    .bar-container {
+      background-color: #d9eaff;
+      border-radius: 5px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .bar {
+      height: 25px;
+      background-color: #007bff;
+      text-align: right;
+      color: white;
+      line-height: 25px;
+      padding-right: 8px;
+      border-radius: 5px;
+    }
+
+    footer {
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    @media (max-width: 600px) {
+      .candidate {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>Президент сайлауы 2025</header>
+
+  <main>
+    <div class="candidate">
+      <h2>Абильдаева Ұлпан</h2>
+      <button onclick="vote('ulpan')">Дауыс беру</button>
+    </div>
+
+    <div class="candidate">
+      <h2>Бокаев Нұрболат</h2>
+      <button onclick="vote('nurbulat')">Дауыс беру</button>
+    </div>
+
+    <div id="thankyou">Рахмет! Сіздің дауысыңыз қабылданды ✅</div>
+
+    <div class="results">
+      <h3>Нәтижелер:</h3>
+      <div>
+        <strong>Абильдаева Ұлпан:</strong>
+        <div class="bar-container">
+          <div id="ulpan-bar" class="bar" style="width: 50%;">50%</div>
+        </div>
+      </div>
+      <div>
+        <strong>Бокаев Нұрболат:</strong>
+        <div class="bar-container">
+          <div id="nurbulat-bar" class="bar" style="width: 50%;">50%</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>© 2025 Президент сайлауы. Барлық құқықтар қорғалған.</footer>
+
+  <script>
+    let votes = {
+      ulpan: 0,
+      nurbulat: 0
+    };
+
+    function vote(candidate) {
+      // Prevent multiple votes
+      if (localStorage.getItem('voted')) {
+        alert("Сіз бұған дейін дауыс бердіңіз!");
+        return;
+      }
+
+      votes[candidate]++;
+      localStorage.setItem('voted', 'true');
+      localStorage.setItem('votes', JSON.stringify(votes));
+      showResults();
+      document.getElementById('thankyou').style.display = 'block';
+    }
+
+    function showResults() {
+      const saved = JSON.parse(localStorage.getItem('votes')) || votes;
+      const total = saved.ulpan + saved.nurbulat;
+
+      let ulpanPercent = 50;
+      let nurbulatPercent = 50;
+
+      if (total > 0) {
+        ulpanPercent = Math.round((saved.ulpan / total) * 100);
+        nurbulatPercent = Math.round((saved.nurbulat / total) * 100);
+      }
+
+      document.getElementById('ulpan-bar').style.width = ulpanPercent + '%';
+      document.getElementById('ulpan-bar').textContent = ulpanPercent + '%';
+
+      document.getElementById('nurbulat-bar').style.width = nurbulatPercent + '%';
+      document.getElementById('nurbulat-bar').textContent = nurbulatPercent + '%';
+    }
+
+    // Load saved votes
+    window.onload = () => {
+      const saved = JSON.parse(localStorage.getItem('votes'));
+      if (saved) votes = saved;
+      showResults();
+    };
+  </script>
+
+</body>
+</html>
